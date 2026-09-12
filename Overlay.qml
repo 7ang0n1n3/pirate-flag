@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.Commons
 
 Item {
   id: root
@@ -50,7 +49,7 @@ Item {
       screen: modelData
       visible: root.opened
       anchors { top: true; bottom: true; left: true; right: true }
-      color: "#05070b"
+      color: "transparent"
       exclusionMode: ExclusionMode.Ignore
       WlrLayershell.namespace: "io-github-7ang0n1n3-pirate-flag"
       WlrLayershell.layer: WlrLayer.Overlay
@@ -74,22 +73,6 @@ Item {
         Keys.onEscapePressed: function(event) {
           root.close()
           event.accepted = true
-        }
-
-        Rectangle { anchors.fill: parent; color: "#05070b" }
-
-        Repeater {
-          model: 46
-          Rectangle {
-            required property int index
-            readonly property int seed: (index * 47 + 19) % 101
-            x: (seed / 101) * surface.width
-            y: (((index * 71 + 11) % 97) / 97) * surface.height
-            width: index % 9 === 0 ? 2 : 1
-            height: width
-            color: index % 7 === 0 ? "#354052" : "#18202e"
-            opacity: 0.35 + (index % 4) * 0.12
-          }
         }
 
         Canvas {
@@ -173,25 +156,10 @@ Item {
             var ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
             ctx.imageSmoothingEnabled = false
-            var originX = 41
+            var originX = 18
             var originY = 35
-            var cellW = 2.38
+            var cellW = 2.72
             var cellH = 1.92
-
-            ctx.fillStyle = "#020305"
-            ctx.fillRect(23, 18, 10, 150)
-            ctx.fillStyle = "#536174"
-            ctx.fillRect(25, 18, 6, 150)
-            ctx.fillStyle = "#9aa6b5"
-            ctx.fillRect(26, 18, 2, 150)
-            ctx.fillStyle = "#c7d0d8"
-            ctx.fillRect(22, 13, 12, 6)
-            ctx.fillRect(25, 8, 6, 6)
-            ctx.fillStyle = "#1c2430"
-            for (var wrap = 25; wrap < 164; wrap += 11) {
-              ctx.fillRect(22, wrap, 12, 3)
-              ctx.fillRect(25, wrap + 3, 7, 2)
-            }
 
             for (var gy = 0; gy < 56; gy++) {
               var end = tornEnd(gy)
@@ -233,27 +201,6 @@ Item {
           }
 
           Component.onCompleted: requestPaint()
-        }
-
-        Rectangle {
-          anchors.horizontalCenter: parent.horizontalCenter
-          anchors.bottom: parent.bottom
-          anchors.bottomMargin: Math.max(18, parent.height * 0.035)
-          width: dismissText.implicitWidth + 28
-          height: dismissText.implicitHeight + 16
-          color: "#bf1e2e"
-          border.width: Math.max(2, Math.round(surface.height / 540))
-          border.color: "#f4e9d2"
-
-          Text {
-            id: dismissText
-            anchors.centerIn: parent
-            text: "CLICK / ESC TO LOWER FLAG"
-            color: "#fff8e7"
-            font.family: "monospace"
-            font.bold: true
-            font.pixelSize: Math.max(12, Math.round(surface.height * 0.018))
-          }
         }
 
         MouseArea {

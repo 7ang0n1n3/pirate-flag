@@ -4,9 +4,9 @@ A fullscreen pixel-art pirate flag with a waving torn fly edge.
 
 Kinds: overlay
 
-The flag is an original 8-bit Canvas composition: iron pole, skull and crossed
-bones, animated cloth folds, and a jagged torn fly edge. It fills every monitor
-and does not bundle external artwork.
+The flag is an original 8-bit Canvas composition: skull and crossed bones,
+animated cloth folds, and a jagged torn fly edge. It floats over the desktop on
+a transparent fullscreen surface and does not bundle external artwork.
 
 ## Use
 
