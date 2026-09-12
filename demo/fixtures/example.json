@@ -1,0 +1,9 @@
+{
+  "fixture": "io.github.7ang0n1n3.pirate-flag-example",
+  "status": "ready",
+  "payload": {
+    "motion": false,
+    "speed": 1.0
+  },
+  "evidence": "deterministic-still-frame"
+}
