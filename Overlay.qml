@@ -113,36 +113,75 @@ Item {
             return Math.sqrt(dx * dx + dy * dy)
           }
 
-          function bonePixel(gx, gy) {
-            var shaftA = segmentDistance(gx, gy, 28, 39, 76, 49) <= 1.45
-            var shaftB = segmentDistance(gx, gy, 31, 49, 73, 35) <= 1.45
-            var knobs = Math.hypot(gx - 27, gy - 37.5) < 2.7
-              || Math.hypot(gx - 27, gy - 40.5) < 2.7
-              || Math.hypot(gx - 77, gy - 47.5) < 2.7
-              || Math.hypot(gx - 77, gy - 50.5) < 2.7
-              || Math.hypot(gx - 29.5, gy - 47.5) < 2.7
-              || Math.hypot(gx - 32.5, gy - 51) < 2.7
-              || Math.hypot(gx - 71.5, gy - 33.5) < 2.7
-              || Math.hypot(gx - 74.5, gy - 36.5) < 2.7
-            return shaftA || shaftB || knobs
+          function skeletonPixel(gx, gy) {
+            var dx = gx - 31
+            var dy = gy - 11
+            var skull = (dx * dx) / 19 + (dy * dy) / 22 <= 1
+              || (gy >= 12 && gy <= 16 && Math.abs(gx - 31) <= 3)
+            var eye = gy >= 10 && gy <= 12 && (gx === 29 || gx === 33)
+            var nose = gy === 13 && gx === 31
+            var jawGap = gy === 15 && gx >= 29 && gx <= 33 && gx % 2 === 1
+            var skullFace = skull && !eye && !nose && !jawGap
+
+            var neck = gy >= 16 && gy <= 18 && Math.abs(gx - 31) <= 1
+            var spine = gy >= 18 && gy <= 34 && Math.abs(gx - 31) <= 1
+            var shoulder = segmentDistance(gx, gy, 23, 20, 39, 20) <= 1.25
+            var ribs = false
+            for (var row = 21; row <= 29; row += 3) {
+              var spread = 7 - Math.floor((row - 21) / 3)
+              var leftRib = segmentDistance(gx, gy, 31, row + 1, 31 - spread, row) <= 0.85
+              var rightRib = segmentDistance(gx, gy, 31, row + 1, 31 + spread, row) <= 0.85
+              ribs = ribs || leftRib || rightRib
+            }
+
+            var leftArm = segmentDistance(gx, gy, 24, 20, 18, 25) <= 1.25
+              || segmentDistance(gx, gy, 18, 25, 13, 18) <= 1.15
+            var rightArm = segmentDistance(gx, gy, 38, 20, 44, 25) <= 1.25
+              || segmentDistance(gx, gy, 44, 25, 52, 18) <= 1.15
+            var hands = Math.hypot(gx - 13, gy - 17) <= 2
+              || Math.hypot(gx - 52, gy - 17) <= 2
+
+            var pelvis = gy >= 32 && gy <= 36
+              && Math.abs(gx - 31) <= 5 - Math.abs(gy - 34)
+            var pelvisGap = gy === 34 && Math.abs(gx - 31) <= 1
+            var leftLeg = segmentDistance(gx, gy, 28, 36, 25, 49) <= 1.45
+            var rightLeg = segmentDistance(gx, gy, 34, 36, 37, 49) <= 1.45
+            var feet = segmentDistance(gx, gy, 22, 50, 27, 49) <= 1.2
+              || segmentDistance(gx, gy, 36, 49, 41, 50) <= 1.2
+
+            // A crooked flintlock silhouette in the raised left hand.
+            var pistol = segmentDistance(gx, gy, 12, 17, 10, 12) <= 1.1
+              || segmentDistance(gx, gy, 10, 12, 14, 9) <= 1.05
+              || (gy === 9 && gx >= 13 && gx <= 17)
+
+            return skullFace || neck || spine || shoulder || ribs || leftArm
+              || rightArm || hands || (pelvis && !pelvisGap) || leftLeg
+              || rightLeg || feet || pistol
           }
 
-          function skullPixel(gx, gy) {
-            var dx = gx - 52
-            var dy = gy - 20
-            var cranium = (dx * dx) / 175 + (dy * dy) / 116 <= 1
-            var cheek = gy >= 19 && gy <= 29
-              && Math.abs(gx - 52) <= 10 - Math.max(0, gy - 24) * 0.8
-            var jaw = gy >= 27 && gy <= 35 && Math.abs(gx - 52) <= 6
-            var silhouette = cranium || cheek || jaw
-            var leftEye = ((gx - 46) * (gx - 46)) / 17
-              + ((gy - 20.5) * (gy - 20.5)) / 12 < 1
-            var rightEye = ((gx - 58) * (gx - 58)) / 17
-              + ((gy - 20.5) * (gy - 20.5)) / 12 < 1
-            var nose = gy >= 24 && gy <= 28 && Math.abs(gx - 52) <= (gy - 23) * 0.55
-            var mouthGap = gy === 31 && gx >= 47 && gx <= 57
-            var toothGap = gy >= 32 && gy <= 35 && gx % 3 === 0
-            return silhouette && !leftEye && !rightEye && !nose && !mouthGap && !toothGap
+          function cutlassPixel(gx, gy) {
+            var grip = segmentDistance(gx, gy, 50, 20, 54, 16) <= 1.4
+            var guard = segmentDistance(gx, gy, 50, 16, 56, 20) <= 0.9
+            var blade = segmentDistance(gx, gy, 54, 16, 66, 5) <= 1.05
+            var tip = segmentDistance(gx, gy, 66, 5, 70, 4) <= 0.8
+            return grip || guard || blade || tip
+          }
+
+          function redMarkPixel(gx, gy) {
+            var arrowShaft = segmentDistance(gx, gy, 67, 12, 73, 25) <= 1
+            var arrowHead = segmentDistance(gx, gy, 73, 25, 68, 22) <= 1.1
+              || segmentDistance(gx, gy, 73, 25, 75, 19) <= 1.1
+
+            var hx = gx - 82
+            var hy = gy - 33
+            var heartLobe = Math.hypot(hx + 3, hy + 2) <= 3.5
+              || Math.hypot(hx - 3, hy + 2) <= 3.5
+            var heartPoint = hy >= 0 && hy <= 8 && Math.abs(hx) <= 7 - hy
+            var drops = Math.hypot(gx - 77, gy - 46) <= 2.3
+              || Math.hypot(gx - 94, gy - 43) <= 1.9
+              || (gx >= 90 && gx <= 94 && gy >= 50 && gy <= 53)
+
+            return arrowShaft || arrowHead || heartLobe || heartPoint || drops
           }
 
           function flagPixel(ctx, gx, gy, color, cellW, cellH, originX, originY) {
@@ -172,18 +211,26 @@ Item {
               }
             }
 
-            for (gy = 0; gy < 56; gy++) {
+            for (gy = 3; gy < 53; gy++) {
               end = tornEnd(gy)
-              for (gx = 0; gx <= end; gx++) {
-                if (bonePixel(gx, gy))
-                  flagPixel(ctx, gx, gy, "#d9e0df", cellW, cellH, originX, originY)
+              for (gx = 6; gx <= Math.min(end, 56); gx++) {
+                if (skeletonPixel(gx, gy))
+                  flagPixel(ctx, gx, gy, "#e8e4d5", cellW, cellH, originX, originY)
               }
             }
 
-            for (gy = 5; gy < 38; gy++) {
-              for (gx = 37; gx < 67; gx++) {
-                if (skullPixel(gx, gy))
-                  flagPixel(ctx, gx, gy, "#edf1e9", cellW, cellH, originX, originY)
+            for (gy = 2; gy < 24; gy++) {
+              for (gx = 48; gx < 72; gx++) {
+                if (cutlassPixel(gx, gy))
+                  flagPixel(ctx, gx, gy, "#f3efe0", cellW, cellH, originX, originY)
+              }
+            }
+
+            for (gy = 8; gy < 55; gy++) {
+              end = tornEnd(gy)
+              for (gx = 63; gx <= Math.min(end, 98); gx++) {
+                if (redMarkPixel(gx, gy))
+                  flagPixel(ctx, gx, gy, "#c92732", cellW, cellH, originX, originY)
               }
             }
 

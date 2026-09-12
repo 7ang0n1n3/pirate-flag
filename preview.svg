@@ -3,19 +3,26 @@
     d="M10 35 L252 31 L299 35 L278 43 L302 49 L267 57 L305 64 L276 73 L303 81 L263 91 L302 100 L271 110 L296 120 L258 130 L10 140 Z"/>
   <path fill="none" stroke="#2c3747" stroke-width="3"
     d="M11 55 Q110 42 190 55 T290 54 M11 90 Q110 78 187 91 T278 89 M11 121 Q110 107 188 120 T273 119"/>
-  <g fill="#d9e0df">
-    <path d="M94 110 L98 104 L220 127 L217 134 Z M92 104 L86 99 L82 101 L87 107 L82 112 L87 114 L94 109 Z M219 126 L227 122 L231 125 L227 129 L231 134 L226 136 L218 132 Z"/>
-    <path d="M101 132 L96 126 L210 85 L214 91 Z M99 127 L91 129 L88 126 L92 122 L88 118 L93 115 L101 123 Z M209 85 L215 78 L220 80 L217 85 L222 88 L219 93 L212 91 Z"/>
+  <g fill="none" stroke="#e8e4d5" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M82 73 L102 71 L123 73 M83 73 L67 83 L53 68 M122 73 L139 83 L158 69"/>
+    <path d="M102 68 L102 103 M87 78 L102 82 L117 78 M89 84 L102 88 L115 84 M92 91 L102 94 L112 91"/>
+    <path d="M91 102 L102 108 L113 102 L110 113 L94 113 Z M96 112 L88 139 L78 141 M108 112 L117 139 L128 141"/>
+    <path d="M52 67 L47 55 L57 47 L65 47"/>
   </g>
-  <g fill="#edf1e9">
-    <path d="M139 53 H181 L190 61 V91 L181 101 V115 H174 V121 H146 V115 H139 V101 L130 91 V61 Z"/>
-    <rect x="140" y="49" width="40" height="8"/>
-    <rect x="135" y="57" width="50" height="23"/>
-    <rect x="145" y="101" width="30" height="18"/>
+  <g fill="#e8e4d5">
+    <path d="M90 48 L95 42 L109 42 L115 48 L113 62 L107 68 L96 67 L91 61 Z"/>
   </g>
-  <g fill="#080b11">
-    <rect x="141" y="68" width="14" height="13"/><rect x="165" y="68" width="14" height="13"/>
-    <rect x="157" y="82" width="6" height="11"/><rect x="145" y="103" width="30" height="4"/>
-    <rect x="150" y="108" width="3" height="11"/><rect x="158" y="108" width="3" height="11"/><rect x="166" y="108" width="3" height="11"/>
+  <g fill="#111722">
+    <rect x="95" y="50" width="5" height="5"/><rect x="106" y="50" width="5" height="5"/>
+    <rect x="101" y="57" width="4" height="5"/><rect x="97" y="63" width="12" height="2"/>
+  </g>
+  <g fill="none" stroke="#f3efe0" stroke-width="4" stroke-linecap="square">
+    <path d="M154 73 L162 65 L198 42 L206 41 M157 62 L166 71"/>
+  </g>
+  <g fill="#c92732">
+    <path d="M204 56 L220 83 L214 80 L211 88 L207 79 L201 81 Z"/>
+    <path d="M241 106 C224 94 228 84 238 89 C244 79 258 85 255 96 Z"/>
+    <rect x="224" y="119" width="8" height="7"/><rect x="271" y="111" width="6" height="6"/>
+    <rect x="260" y="134" width="9" height="8"/>
   </g>
 </svg>
