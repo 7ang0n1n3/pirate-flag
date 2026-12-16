@@ -3,6 +3,8 @@
 A fullscreen pixel-art pirate flag with a waving torn fly edge and a looping
 rendition of `Hoist The Colours.mid`.
 
+![Animated 8-bit pirate flag waving](docs/demo.gif)
+
 Kinds: overlay
 
 The flag is an original 8-bit Canvas composition: a standing skeletal pirate
@@ -69,9 +71,22 @@ overlay closes and is also torn down with the plugin instance.
 
 ## Visual evidence
 
-`preview.svg` and its rendered `preview.png` are a deterministic representative
-frame, not a live-shell screenshot. A release should replace them with verified
-live-shell evidence from the target Omarchy revision.
+![Pirate flag still frame](docs/screenshot.png)
+
+`docs/screenshot.png` (1280 x 720) and `docs/demo.gif` (640 x 360, 20 fps,
+seamless ~4 s loop) are rendered from the `Canvas` block in `Overlay.qml`
+itself. The block is copied into an offscreen Qt Quick harness, stepped
+through the overlay's animation phase, and scaled with nearest-neighbour
+filtering. The dark backdrop stands in for the desktop that shows through the
+transparent overlay. These are not live-shell screenshots, and there is no
+audio. Regenerate them after any change to the flag art:
+
+```bash
+python3 scripts/render_media.py   # needs qml6 (qt6-declarative) and ffmpeg
+```
+
+`preview.svg` and its rendered `preview.png` are the older handcrafted
+representative frame used for plugin listings.
 
 ## Security
 
