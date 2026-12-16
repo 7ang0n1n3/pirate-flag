@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "io.github.7ang0n1n3.pirate-flag",
   "name": "8-Bit Pirate Flag",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "7ANG0N1N3",
   "license": "MIT",
-  "description": "A fullscreen pixel-art pirate flag with a waving torn fly edge.",
+  "description": "A fullscreen pixel-art pirate flag with a waving torn fly edge and looping MIDI soundtrack.",
   "kinds": [
     "overlay"
   ],

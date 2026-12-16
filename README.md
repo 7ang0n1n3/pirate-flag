@@ -1,6 +1,7 @@
 # 8-Bit Pirate Flag
 
-A fullscreen pixel-art pirate flag with a waving torn fly edge.
+A fullscreen pixel-art pirate flag with a waving torn fly edge and a looping
+rendition of `Hoist The Colours.mid`.
 
 Kinds: overlay
 
@@ -13,7 +14,8 @@ transparent fullscreen surface and does not bundle external artwork.
 
 Summon the overlay through Omarchy's plugin launcher or from a binding that
 targets `io.github.7ang0n1n3.pirate-flag`. Click anywhere or press Escape to
-lower the flag.
+lower the flag. The music starts when the overlay opens, loops for as long as
+the flag remains visible, and stops when the overlay closes.
 
 The optional summon payload accepts two bounded presentation controls:
 
@@ -27,8 +29,9 @@ Set `motion` to `false` for a still frame. `speed` is clamped between `0.2` and
 ## Requirements
 
 - Omarchy 4 with Quattro shell-plugin support.
-- No additional package, authentication, network access, or privileged setup is
-  required.
+- `ffplay` from Arch's `ffmpeg` package, built with `libmodplug` support. This
+  is included by the standard Omarchy FFmpeg installation.
+- No authentication, network access, or privileged runtime setup is required.
 
 ## Installation
 
@@ -61,7 +64,8 @@ omarchy plugin update io.github.7ang0n1n3.pirate-flag
 omarchy plugin remove io.github.7ang0n1n3.pirate-flag
 ```
 
-The plugin stores no data and leaves no process or file behind after removal.
+The plugin stores no data. Its FFplay child process is stopped whenever the
+overlay closes and is also torn down with the plugin instance.
 
 ## Visual evidence
 

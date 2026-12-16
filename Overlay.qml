@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 
 Item {
@@ -12,6 +13,30 @@ Item {
   property bool motionEnabled: true
   property real speed: 1.0
   property real phase: 0
+  readonly property string midiPath: decodeURIComponent(
+    String(Qt.resolvedUrl("Hoist The Colours.mid")).replace(/^file:\/\//, ""))
+
+  function startAudio() {
+    audioRestart.stop()
+    if (audioProcess.running)
+      return
+
+    audioProcess.exec([
+      "ffplay",
+      "-nodisp",
+      "-autoexit",
+      "-loglevel", "warning",
+      "-f", "libmodplug",
+      "-af", "acrusher=bits=6:mix=0.8,volume=0.65",
+      root.midiPath
+    ])
+  }
+
+  function stopAudio() {
+    audioRestart.stop()
+    if (audioProcess.running)
+      audioProcess.running = false
+  }
 
   function open(payloadJson) {
     var payload = ({})
@@ -28,9 +53,31 @@ Item {
       ? Math.max(0.2, Math.min(2.5, requestedSpeed))
       : 1.0
     root.opened = true
+    root.startAudio()
   }
 
-  function close() { root.opened = false }
+  function close() {
+    root.opened = false
+    root.stopAudio()
+  }
+
+  Process {
+    id: audioProcess
+
+    onExited: function(exitCode) {
+      // A clean exit means the song ended. Failures stay stopped so a missing
+      // or incompatible ffplay cannot create a rapid restart loop.
+      if (root.opened && exitCode === 0)
+        audioRestart.restart()
+    }
+  }
+
+  Timer {
+    id: audioRestart
+    interval: 100
+    repeat: false
+    onTriggered: root.startAudio()
+  }
 
   Timer {
     interval: 50
@@ -258,4 +305,6 @@ Item {
       }
     }
   }
+
+  Component.onDestruction: root.stopAudio()
 }
